@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1565C0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>My Work</title>
+  <style>
+    :root{--blue:#1565c0;--navy:#102e5a;--soft:#eaf3ff;--page:#f4f7fb;--card:#fff;--ink:#152238;--muted:#62738c;--line:#dce5f1;--green:#188a55;--orange:#b96900;--shadow:0 9px 25px rgba(26,54,90,.10)}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;background:var(--page);color:var(--ink);font-family:Roboto,Arial,sans-serif}
+    button,input{font:inherit}button{border:0;cursor:pointer}
+    .app{max-width:720px;margin:auto;min-height:100vh;padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
+    header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:5px 3px 17px}
+    h1{margin:0;color:var(--navy);font-size:32px;letter-spacing:-.7px}.name{margin:6px 0 0;color:var(--muted);font-weight:700}
+    .install{margin-top:10px;min-height:38px;padding:7px 11px;border-radius:11px;background:#e4f0ff;color:#0751b1;font-size:13px;font-weight:800}
+    .pill{flex:0 0 auto;border-radius:999px;background:var(--soft);color:#0e55b1;padding:9px 12px;font-size:12px;font-weight:800;text-align:center}
+    .card{margin:0 0 14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+    .date-head,.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.date-title{font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.35px}
+    .muted{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.35}
+    .date-input{min-height:48px;max-width:176px;padding:9px 10px;border:2px solid #b9d1fb;border-radius:14px;background:#fbfdff;color:#124f9f;font-weight:800}
+    .dates{display:flex;gap:8px;overflow-x:auto;padding-top:14px;scrollbar-width:none}.dates::-webkit-scrollbar{display:none}
+    .day{min-width:67px;min-height:66px;padding:7px 8px;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);font-weight:800}.day span{display:block;margin-bottom:3px;color:var(--muted);font-size:12px}.day.active{background:var(--blue);border-color:var(--blue);color:#fff}.day.active span{color:#dbeaff}
+    h2{margin:0;font-size:22px;letter-spacing:-.4px}.text-btn{padding:4px 0;background:transparent;color:#0c59bf;font-weight:800}
+    .times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.timebox{min-height:126px;padding:13px;border:1px solid var(--line);border-radius:16px;background:#fbfcff}.label{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.45px;text-transform:uppercase}.time{margin-top:8px;font-size:23px;font-weight:800}.small-edit{margin-top:12px;padding:0;background:transparent;color:#0a58c0;font-size:14px;font-weight:800;text-decoration:underline}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}.action{min-height:70px;padding:10px;border-radius:17px;color:#fff;background:var(--blue);box-shadow:0 7px 15px rgba(21,101,192,.22);font-size:18px;font-weight:800}.action.breakstart{background:var(--orange);box-shadow:none}.action.breakend{background:#38536f;box-shadow:none}.action.out{background:var(--green);box-shadow:none}.action:disabled{background:#c8d3e3;color:#718197;box-shadow:none}
+    .rate{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:14px;border:1px solid #c9ddfb;border-radius:16px;background:#f6faff}.rate b{font-size:18px}.rate-button{min-height:42px;padding:8px 12px;border-radius:11px;background:#e2efff;color:#0a55b6;font-size:13px;font-weight:800}.status{min-height:42px;margin:13px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
+    .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.metric{padding:14px;border:1px solid #e0e9f5;border-radius:16px;background:#f8fbff}.metric label{display:block;color:var(--muted);font-size:12px;font-weight:800}.metric b{display:block;margin-top:6px;font-size:23px;letter-spacing:-.4px}
+    .list{display:grid;gap:9px;margin-top:14px}.shift{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:13px;border:1px solid var(--line);border-radius:15px;background:#fff}.shift strong{display:block;font-size:15px}.shift p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.4}.edit{min-height:42px;padding:8px 12px;border-radius:11px;background:#eaf2ff;color:#094da5;font-weight:800}.empty{padding:14px 4px;color:var(--muted);text-align:center;font-size:14px}.export{width:100%;min-height:50px;margin-top:12px;border-radius:14px;color:#0750ae;background:#eaf2ff;font-weight:800}
+    dialog{width:min(92vw,540px);padding:0;border:0;border-radius:22px;box-shadow:0 20px 55px rgba(0,0,0,.30)}dialog::backdrop{background:rgba(14,31,55,.47)}.modal{padding:20px}.modal h3{margin:0;font-size:23px;letter-spacing:-.4px}.modal p{margin:6px 0 16px;color:var(--muted);font-size:14px;line-height:1.4}.field{margin:13px 0}.field label{display:block;margin-bottom:7px;font-weight:800}.field input{width:100%;min-height:48px;padding:10px;border:1px solid #c5d3e6;border-radius:12px;background:#fff}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{margin-top:10px;padding:11px;border-radius:12px;background:#f5f8fd;color:#53657e;font-size:13px;line-height:1.38}.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.cancel,.save,.delete{min-height:50px;border-radius:14px;font-weight:800}.cancel{background:#edf2f7;color:#334155}.save{background:var(--blue);color:#fff}.delete{grid-column:1/-1;background:#fff0ef;color:#b42318}
+    .toast{position:fixed;left:50%;bottom:24px;z-index:30;max-width:88vw;overflow:hidden;padding:12px 16px;border-radius:999px;background:#172d4b;color:#fff;font-size:14px;font-weight:800;text-overflow:ellipsis;white-space:nowrap;opacity:0;transform:translate(-50%,130px);transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:360px){.app{padding-left:12px;padding-right:12px}.date-head{flex-direction:column}.date-input{max-width:none;width:100%}.action{font-size:16px}}
+  </style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <div><h1>My Work</h1><p class="name">Aarati's work dashboard</p><button class="install" id="installBtn">Install My Work</button></div>
+    <div class="pill" id="weekPill">This week</div>
+  </header>
+
+  <section class="card">
+    <div class="date-head">
+      <div><div class="date-title" id="dateText"></div><p class="muted">Choose the shift date once. Breaks automatically use the same shift date.</p></div>
+      <input class="date-input" id="selectedDate" type="date" aria-label="Select shift date">
+    </div>
+    <div class="dates" id="dateStrip"></div>
+  </section>
+
+  <section class="card">
+    <div class="heading"><h2>Today's shift</h2><button class="text-btn" id="editShift">Edit shift</button></div>
+    <div class="times">
+      <div class="timebox"><div class="label">Clock in</div><div class="time" id="clockInValue">—</div><button class="small-edit" data-field="clockIn">Edit time</button></div>
+      <div class="timebox"><div class="label">Clock out</div><div class="time" id="clockOutValue">—</div><button class="small-edit" data-field="clockOut">Edit time</button></div>
+      <div class="timebox"><div class="label">Break start</div><div class="time" id="breakStartValue">—</div><button class="small-edit" data-field="breakStart">Edit time</button></div>
+      <div class="timebox"><div class="label">Break end</div><div class="time" id="breakEndValue">—</div><button class="small-edit" data-field="breakEnd">Edit time</button></div>
+    </div>
+    <div class="actions">
+      <button class="action" id="clockInBtn">Clock In</button>
+      <button class="action breakstart" id="breakStartBtn">Start Break</button>
+      <button class="action breakend" id="breakEndBtn">End Break</button>
+      <button class="action out" id="clockOutBtn">Clock Out</button>
+    </div>
+    <div class="rate"><div><b id="rateDisplay">£12.71/hour</b><p class="muted">One pay rate for all shifts</p></div><button class="rate-button" id="changeRate">Change rate</button></div>
+    <p class="status" id="statusText"></p>
+  </section>
+
+  <section class="card">
+    <div class="heading"><h2>This week</h2><span class="muted" id="weekRange"></span></div>
+    <div class="summary">
+      <div class="metric"><label>Paid hours</label><b id="weeklyHours">0h 00m</b></div>
+      <div class="metric"><label>Estimated pay</label><b id="weeklyPay">£0.00</b></div>
+      <div class="metric"><label>Completed shifts</label><b id="shiftCount">0</b></div>
+      <div class="metric"><label>Break time</label><b id="weeklyBreak">0h 00m</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="heading"><h2>Saved shifts</h2><span class="muted">Latest 20</span></div>
+    <div class="list" id="shiftList"></div>
+    <button class="export" id="exportCsv">Export spreadsheet (CSV)</button>
+  </section>
+</main>
+
+<dialog id="editDialog"><form method="dialog" class="modal" id="editForm">
+  <h3>Edit shift</h3><p>Set the shift date once, then edit only the times. Break times use the same date automatically.</p>
+  <div class="field"><label for="editDate">Shift date</label><input id="editDate" type="date"></div>
+  <div class="fieldgrid">
+    <div class="field"><label for="editClockIn">Clock in</label><input id="editClockIn" type="time"></div>
+    <div class="field"><label for="editBreakStart">Break start</label><input id="editBreakStart" type="time"></div>
+    <div class="field"><label for="editBreakEnd">Break end</label><input id="editBreakEnd" type="time"></div>
+    <div class="field"><label for="editClockOut">Clock out</label><input id="editClockOut" type="time"></div>
+  </div>
+  <div class="note">For an overnight shift, set Clock Out to the next-day time. The app calculates it correctly.</div>
+  <div class="modal-actions"><button class="cancel" type="button" id="cancelEdit">Cancel</button><button class="save" type="submit">Save shift</button><button class="delete" type="button" id="deleteShift">Delete shift</button></div>
+</form></dialog>
+
+<dialog id="timeDialog"><form method="dialog" class="modal" id="timeForm">
+  <h3 id="timeTitle">Edit time</h3><p id="timeNote">The selected shift date will be used automatically.</p>
+  <div class="field"><label for="timeInput">Time</label><input id="timeInput" type="time"></div>
+  <div class="modal-actions"><button class="cancel" type="button" id="cancelTime">Cancel</button><button class="save" type="submit">Save time</button></div>
+</form></dialog>
+
+<dialog id="rateDialog"><form method="dialog" class="modal" id="rateForm">
+  <h3>Hourly rate</h3><p>This one rate is used for every Aarati shift.</p>
+  <div class="field"><label for="rateInput">Rate in £ per hour</label><input id="rateInput" type="number" min="0" step="0.01" inputmode="decimal"></div>
+  <div class="modal-actions"><button class="cancel" type="button" id="cancelRate">Cancel</button><button class="save" type="submit">Save rate</button></div>
+</form></dialog>
+
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  const START="2026-05-20", DEFAULT_RATE=12.71, SHIFTS_KEY="my_work_aarati_shifts_v2", RATE_KEY="my_work_aarati_rate_v2";
+  const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,"0");
+  const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const fromKey=key=>{const[y,m,d]=key.split("-").map(Number);return new Date(y,m-1,d)};
+  const todayOrStart=()=>{const v=dateKey(new Date());return v<START?START:v};
+  const addDays=(key,n)=>{const d=fromKey(key);d.setDate(d.getDate()+n);return dateKey(d)};
+  const monday=(key)=>{const d=fromKey(key);d.setDate(d.getDate()-((d.getDay()+6)%7));return dateKey(d)};
+  const niceDate=key=>fromKey(key).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const shortDate=key=>fromKey(key).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+  const niceTime=iso=>iso?new Date(iso).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"—";
+  const duration=min=>{min=Math.max(0,Math.round(min||0));return `${Math.floor(min/60)}h ${pad(min%60)}m`};
+  const money=v=>new Intl.NumberFormat(undefined,{style:"currency",currency:"GBP"}).format(v||0);
+  const timeNow=()=>{const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+  const timeOnly=iso=>iso?`${pad(new Date(iso).getHours())}:${pad(new Date(iso).getMinutes())}`:"";
+  const mins=(a,b)=>a&&b?Math.max(0,(new Date(b)-new Date(a))/60000):0;
+  const load=()=>{try{return JSON.parse(localStorage.getItem(SHIFTS_KEY)||"[]")}catch{return[]}};
+  const save=x=>localStorage.setItem(SHIFTS_KEY,JSON.stringify(x));
+  const rate=()=>{const v=Number(localStorage.getItem(RATE_KEY));return Number.isFinite(v)&&v>=0?v:DEFAULT_RATE};
+  const state={date:todayOrStart(),editId:null,field:null,installPrompt:null};
+  $("selectedDate").min=START;$("selectedDate").value=state.date;
+
+  const toast=msg=>{const e=$("toast");e.textContent=msg;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2500)};
+  const sequence=(s)=>{
+    const build=(time,after)=>{if(!time)return null;const[y,m,d]=s.date.split("-").map(Number),[hh,mm]=time.split(":").map(Number);const x=new Date(y,m-1,d,hh,mm,0,0);if(after&&x<=new Date(after))x.setDate(x.getDate()+1);return x.toISOString()};
+    const clockIn=build(s.clockInTime,null),breakStart=build(s.breakStartTime,clockIn),breakEnd=build(s.breakEndTime,breakStart||clockIn),clockOut=build(s.clockOutTime,breakEnd||clockIn);
+    return {...s,clockIn,breakStart,breakEnd,clockOut};
+  };
+  const paid=s=>s.clockIn&&s.clockOut?Math.max(0,mins(s.clockIn,s.clockOut)-mins(s.breakStart,s.breakEnd)):0;
+  const find=key=>load().find(x=>x.date===key)||null;
+  const put=s=>{const all=load(),i=all.findIndex(x=>x.id===s.id);if(i>=0)all[i]=s;else all.push(s);save(all)};
+  const create=()=>{let s=find(state.date);if(!s){s={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:state.date,clockInTime:"",breakStartTime:"",breakEndTime:"",clockOutTime:""};put(s)}return s};
+  const setDate=key=>{state.date=(!key||key<START)?START:key;$("selectedDate").value=state.date;if(key<START)toast("Dates begin from 20 May 2026.");render()};
+
+  function renderDates(){
+    const root=$("dateStrip");root.innerHTML="";const start=monday(state.date);
+    for(let i=0;i<7;i++){const key=addDays(start,i);if(key<START)continue;const d=fromKey(key),b=document.createElement("button");b.className=`day ${key===state.date?"active":""}`;b.innerHTML=`<span>${d.toLocaleDateString(undefined,{weekday:"short"})}</span>${d.getDate()} ${d.toLocaleDateString(undefined,{month:"short"})}`;b.onclick=()=>setDate(key);root.appendChild(b)}
+  }
+  function renderShift(){
+    const raw=find(state.date),s=raw?sequence(raw):null;
+    $("dateText").textContent=niceDate(state.date);$("clockInValue").textContent=niceTime(s?.clockIn);$("breakStartValue").textContent=niceTime(s?.breakStart);$("breakEndValue").textContent=niceTime(s?.breakEnd);$("clockOutValue").textContent=niceTime(s?.clockOut);$("rateDisplay").textContent=`${money(rate())}/hour`;
+    const a=!!raw?.clockInTime,b=!!raw?.breakStartTime,c=!!raw?.breakEndTime,d=!!raw?.clockOutTime;
+    $("clockInBtn").disabled=a;$("breakStartBtn").disabled=!a||b||d;$("breakEndBtn").disabled=!b||c||d;$("clockOutBtn").disabled=!a||d||(b&&!c);
+    $("statusText").textContent=!a?"Tap Clock In to start. You can correct any time using Edit time.":!b?"You are clocked in. Tap Start Break when your break begins.":!c?"Your break is running. Tap End Break when you return.":!d?"You are back at work. Tap Clock Out when you finish.":`Shift saved: ${duration(paid(s))} paid.`;
+  }
+  function renderWeek(){
+    const start=monday(state.date),end=addDays(start,6),items=load().filter(x=>x.date>=start&&x.date<=end).map(sequence);let work=0,br=0,done=0;items.forEach(s=>{work+=paid(s);br+=mins(s.breakStart,s.breakEnd);if(s.clockIn&&s.clockOut)done++});
+    $("weekPill").textContent=`Week of ${shortDate(start)}`;$("weekRange").textContent=`${shortDate(start)}–${shortDate(end)}`;$("weeklyHours").textContent=duration(work);$("weeklyPay").textContent=money(work/60*rate());$("shiftCount").textContent=done;$("weeklyBreak").textContent=duration(br);
+  }
+  function renderList(){
+    const root=$("shiftList"),items=load().sort((a,b)=>b.date.localeCompare(a.date));root.innerHTML="";
+    if(!items.length){root.innerHTML='<div class="empty">No shifts saved yet. Recorded shifts will appear here.</div>';return}
+    items.slice(0,20).forEach(raw=>{const s=sequence(raw),w=paid(s),row=document.createElement("div");row.className="shift";row.innerHTML=`<div><strong>${niceDate(s.date)}</strong><p>${niceTime(s.clockIn)} – ${niceTime(s.clockOut)} · ${duration(w)} · ${money(w/60*rate())}</p></div><button class="edit">Edit</button>`;row.querySelector(".edit").onclick=()=>openEdit(s.id);root.appendChild(row)});
+  }
+  function render(){renderDates();renderShift();renderWeek();renderList()}
+  function record(field){const s=create();s[field+"Time"]=timeNow();put(s);render();toast(`${({clockIn:"Clocked in",breakStart:"Break started",breakEnd:"Break ended",clockOut:"Clocked out"})[field]} at ${s[field+"Time"]}`)}
+  $("clockInBtn").onclick=()=>record("clockIn");$("breakStartBtn").onclick=()=>record("breakStart");$("breakEndBtn").onclick=()=>record("breakEnd");$("clockOutBtn").onclick=()=>record("clockOut");$("selectedDate").onchange=e=>setDate(e.target.value);
+
+  function openEdit(id){const s=load().find(x=>x.id===id);if(!s)return;state.editId=id;$("editDate").min=START;$("editDate").value=s.date;$("editClockIn").value=s.clockInTime||"";$("editBreakStart").value=s.breakStartTime||"";$("editBreakEnd").value=s.breakEndTime||"";$("editClockOut").value=s.clockOutTime||"";$("editDialog").showModal()}
+  $("editShift").onclick=()=>{const s=create();render();openEdit(s.id)};
+  document.querySelectorAll(".small-edit").forEach(btn=>btn.onclick=()=>{const s=create();state.field=btn.dataset.field;$("timeTitle").textContent=`Edit ${btn.closest(".timebox").querySelector(".label").textContent.toLowerCase()}`;$("timeNote").textContent=`This time will be saved for ${niceDate(state.date)}. You do not need to choose the date again.`;$("timeInput").value=s[state.field+"Time"]||timeNow();$("timeDialog").showModal()});
+  $("cancelEdit").onclick=()=>$("editDialog").close();$("cancelTime").onclick=()=>$("timeDialog").close();
+  $("editForm").onsubmit=e=>{e.preventDefault();const all=load(),i=all.findIndex(x=>x.id===state.editId),date=$("editDate").value;if(!date||date<START)return toast("Choose a date from 20 May 2026 onward.");all[i]={...all[i],date,clockInTime:$("editClockIn").value,breakStartTime:$("editBreakStart").value,breakEndTime:$("editBreakEnd").value,clockOutTime:$("editClockOut").value};save(all);state.date=date;$("selectedDate").value=date;$("editDialog").close();render();toast("Shift updated")};
+  $("timeForm").onsubmit=e=>{e.preventDefault();const v=$("timeInput").value;if(!v)return toast("Choose a time first.");const s=create();s[state.field+"Time"]=v;put(s);$("timeDialog").close();render();toast("Time updated")};
+  $("deleteShift").onclick=()=>{save(load().filter(x=>x.id!==state.editId));$("editDialog").close();render();toast("Shift deleted")};
+  $("changeRate").onclick=()=>{$("rateInput").value=rate().toFixed(2);$("rateDialog").showModal()};$("cancelRate").onclick=()=>$("rateDialog").close();
+  $("rateForm").onsubmit=e=>{e.preventDefault();const v=Number($("rateInput").value);if(!Number.isFinite(v)||v<0)return toast("Enter a valid hourly rate.");localStorage.setItem(RATE_KEY,String(v));$("rateDialog").close();render();toast("Hourly rate updated")};
+  $("exportCsv").onclick=()=>{const rows=[["Name","Date","Clock In","Break Start","Break End","Clock Out","Paid Hours","Hourly Rate","Estimated Pay"]];load().sort((a,b)=>a.date.localeCompare(b.date)).forEach(raw=>{const s=sequence(raw),w=paid(s);rows.push(["Aarati",s.date,niceTime(s.clockIn),niceTime(s.breakStart),niceTime(s.breakEnd),niceTime(s.clockOut),(w/60).toFixed(2),rate().toFixed(2),(w/60*rate()).toFixed(2)])});const csv=rows.map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n"),blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="My_Work_Aarati_Shifts.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Spreadsheet export created")};
+
+  window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();state.installPrompt=event;$("installBtn").style.display="inline-block"});
+  window.addEventListener("appinstalled",()=>{state.installPrompt=null;$("installBtn").textContent="Installed";toast("My Work installed")});
+  $("installBtn").onclick=async()=>{if(state.installPrompt){state.installPrompt.prompt();await state.installPrompt.userChoice;state.installPrompt=null;return}toast("In Chrome, open ⋮ then choose Install app or Add to Home screen.")};
+  if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js"));
+  render();
+})();
+</script>
+</body>
+</html>
